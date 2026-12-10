@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#38bdf8" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Lab Kimia Cilik — Game Campur Unsur untuk Anak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Particle Effects Canvas -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-amber-200 px-3 sm:px-6 py-2.5 shadow-sm">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <a href="../../" class="btn-toy w-11 h-11 rounded-2xl bg-pink-100 text-pink-700 border-2 border-pink-300 flex items-center justify-center text-xl no-underline" title="Kembali ke Rak Buku" aria-label="Kembali ke Rak Buku">📚</a>
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center shadow-md border-2 border-white">
+          <span class="text-2xl" role="img" aria-label="Lab">🧪</span>
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-none tracking-tight">
+            Lab Kimia Cilik
+          </h1>
+          <p class="text-xs font-bold text-amber-600 hidden sm:block">Main &amp; Campur 118 Unsur Ajaib!</p>
+        </div>
+      </div>
+
+      <!-- Main Mode Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 order-3 sm:order-2 w-full sm:w-auto justify-center" aria-label="Menu Utama">
+        <button id="nav-lab" class="btn-toy flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-sky-500 text-white border-2 border-sky-600">
+          <span>🧪</span><span>Campur</span>
+        </button>
+        <button id="nav-ency" class="btn-toy flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white text-slate-700 border-2 border-slate-200">
+          <span>📖</span><span>Ensiklopedia</span>
+        </button>
+        <button id="nav-book" class="btn-toy flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white text-slate-700 border-2 border-slate-200">
+          <span>🏆</span><span>Koleksi</span>
+          <span id="badge-count" class="ml-0.5 px-2 py-0.5 text-xs rounded-full bg-amber-400 text-slate-900 font-extrabold">0</span>
+        </button>
+      </nav>
+
+      <!-- Audio Controls -->
+      <div class="flex items-center gap-1.5 order-2 sm:order-3">
+        <button id="btn-bgm" title="Musik Latar (Kotak Musik / Harvest Moon)" class="btn-toy px-2.5 h-10 rounded-2xl bg-amber-100 text-amber-800 border-2 border-amber-300 flex items-center justify-center gap-1 text-sm font-display font-bold" aria-label="Ganti atau matikan musik latar">
+          <span>🎵</span><span id="bgm-label" class="hidden md:inline">Kotak Musik</span>
+        </button>
+        <button id="btn-sound" title="Suara Efek" class="btn-toy w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 border-2 border-emerald-300 flex items-center justify-center text-lg" aria-label="Aktifkan atau matikan efek suara">
+          🔊
+        </button>
+        <button id="btn-voice" title="Bacakan Otomatis" class="btn-toy w-10 h-10 rounded-2xl bg-violet-100 text-violet-700 border-2 border-violet-300 flex items-center justify-center text-lg" aria-label="Aktifkan atau matikan suara narasi">
+          🗣️
+        </button>
+        <button id="btn-voice-style" title="Pilih Suara Narator Imut" class="btn-toy px-2.5 h-10 rounded-2xl bg-pink-100 text-pink-700 border-2 border-pink-300 flex items-center justify-center gap-1 text-sm font-display font-bold" aria-label="Pilih gaya suara narator imut">
+          <span>🐥</span><span id="voice-style-label" class="hidden md:inline">Cimit</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 space-y-5">
+
+    <!-- ==================== VIEW 1: MIXING LAB ==================== -->
+    <section id="view-lab" class="space-y-5">
+      <!-- Lab Workbench -->
+      <div id="lab-bench" class="relative rounded-3xl bg-gradient-to-b from-sky-100 via-white to-amber-50 border-4 border-sky-300 p-4 sm:p-6 shadow-lg overflow-hidden">
+        <!-- Decorative Lab Shelf Bunting -->
+        <div class="flex items-center justify-between mb-3">
+          <div class="inline-flex items-center gap-2 bg-white/90 px-3.5 py-1.5 rounded-full border-2 border-sky-200 shadow-sm">
+            <span class="text-base">✨</span>
+            <span id="lab-hint" class="font-display font-semibold text-sm sm:text-base text-slate-700">
+              Pilih 2 unsur di bawah untuk dicampur!
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-random" class="btn-toy px-3 py-1.5 rounded-2xl bg-amber-400 text-slate-900 font-display font-bold text-sm border-2 border-amber-500 flex items-center gap-1">
+              <span>🎲</span><span class="hidden sm:inline">Acak!</span>
+            </button>
+            <button id="btn-clear" class="btn-toy px-3 py-1.5 rounded-2xl bg-rose-100 text-rose-700 font-display font-bold text-sm border-2 border-rose-300 flex items-center gap-1">
+              <span>🔄</span><span class="hidden sm:inline">Ulang</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mixing Stage: Slot 1 + Flask + Slot 2 -->
+        <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
+          <!-- Slot 1 -->
+          <div class="md:col-span-4">
+            <button id="slot-0" type="button" class="w-full min-h-[155px] sm:min-h-[175px] rounded-3xl border-4 border-dashed border-sky-300 bg-white/80 hover:bg-sky-50/90 transition flex flex-col items-center justify-center p-3 relative group">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-500 absolute top-2.5 left-3.5">Bahan 1</span>
+              <div id="slot-0-content" class="flex flex-col items-center justify-center text-center">
+                <div class="w-16 h-16 rounded-full bg-sky-100 text-sky-400 flex items-center justify-center text-3xl mb-1.5 group-hover:scale-110 transition">➕</div>
+                <p class="font-display font-bold text-slate-400 text-sm sm:text-base">Ketuk unsur pertama</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Center Flask & Mix Button -->
+          <div class="md:col-span-3 flex flex-col items-center justify-center gap-3">
+            <!-- Animated Magic Flask SVG -->
+            <div class="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+              <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-md">
+                <defs>
+                  <linearGradient id="flaskLiquidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop id="liq-stop-1" offset="0%" stop-color="#38BDF8" />
+                    <stop id="liq-stop-2" offset="100%" stop-color="#818CF8" />
+                  </linearGradient>
+                  <clipPath id="flaskClip">
+                    <path d="M52,44 L88,44 L116,104 C122,117 113,128 98,128 L42,128 C27,128 18,117 24,104 Z" />
+                  </clipPath>
+                </defs>
+                <!-- Bubbles rising out of flask -->
+                <circle class="flask-bubble" cx="62" cy="70" r="6" fill="#7DD3FC" opacity="0.8" />
+                <circle class="flask-bubble-2" cx="76" cy="75" r="5" fill="#FDE047" opacity="0.85" />
+                <circle class="flask-bubble-3" cx="69" cy="64" r="4" fill="#F472B6" opacity="0.8" />
+                <!-- Flask Outer Glass -->
+                <path d="M54,18 L86,18 L86,44 L116,104 C122,117 113,128 98,128 L42,128 C27,128 18,117 24,104 L54,44 Z" fill="#F0F9FF" stroke="#334155" stroke-width="5" stroke-linejoin="round" />
+                <!-- Liquid Inside -->
+                <g clip-path="url(#flaskClip)">
+                  <rect id="flask-liquid-rect" x="15" y="92" width="110" height="45" fill="url(#flaskLiquidGrad)" class="transition-all duration-500" />
+                  <ellipse id="flask-liquid-top" cx="70" cy="92" rx="46" ry="7" fill="#FFFFFF" opacity="0.35" class="transition-all duration-500" />
+                </g>
+                <!-- Flask Rim -->
+                <rect x="48" y="13" width="44" height="10" rx="5" fill="#E0F2FE" stroke="#334155" stroke-width="4" />
+                <!-- Glass Shine -->
+                <path d="M40,98 L56,64" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+              </svg>
+            </div>
+
+            <!-- Big Mix Button -->
+            <button id="btn-mix" disabled class="btn-toy w-full max-w-[210px] py-3.5 px-5 rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 text-white font-display font-bold text-xl tracking-wide border-4 border-white shadow-lg flex items-center justify-center gap-2">
+              <span>⚡</span><span>CAMPUR!</span>
+            </button>
+          </div>
+
+          <!-- Slot 2 -->
+          <div class="md:col-span-4">
+            <button id="slot-1" type="button" class="w-full min-h-[155px] sm:min-h-[175px] rounded-3xl border-4 border-dashed border-pink-300 bg-white/80 hover:bg-pink-50/90 transition flex flex-col items-center justify-center p-3 relative group">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-pink-500 absolute top-2.5 left-3.5">Bahan 2</span>
+              <div id="slot-1-content" class="flex flex-col items-center justify-center text-center">
+                <div class="w-16 h-16 rounded-full bg-pink-100 text-pink-400 flex items-center justify-center text-3xl mb-1.5 group-hover:scale-110 transition">➕</div>
+                <p class="font-display font-bold text-slate-400 text-sm sm:text-base">Ketuk unsur kedua</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Element Picker Controls -->
+      <div class="bg-white rounded-3xl border-4 border-amber-200 p-4 shadow-md space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <!-- Shelf vs Periodic Table Switch -->
+          <div class="inline-flex bg-amber-100 p-1 rounded-2xl border-2 border-amber-200">
+            <button id="mode-shelf" class="px-3.5 py-1.5 rounded-xl font-display font-bold text-sm bg-white text-slate-800 shadow-sm transition">
+              🧺 Rak Lucu
+            </button>
+            <button id="mode-table" class="px-3.5 py-1.5 rounded-xl font-display font-bold text-sm text-slate-600 hover:text-slate-800 transition">
+              🗺️ Tabel Periodik (118)
+            </button>
+          </div>
+
+          <!-- Quick Search -->
+          <div class="relative flex-1 min-w-[180px] max-w-xs">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-base">🔍</span>
+            <input id="lab-search" type="text" placeholder="Cari unsur (misal: Tembaga, H)..." class="w-full pl-9 pr-8 py-2 rounded-2xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-sm font-bold text-slate-700 bg-slate-50" />
+            <button id="lab-search-clear" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 font-bold text-sm" aria-label="Hapus pencarian">✕</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills (for Shelf Mode) -->
+        <div id="lab-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Element Grid OR Periodic Table -->
+        <div id="lab-elements-container">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ENCYCLOPEDIA ==================== -->
+    <section id="view-ency" class="hidden space-y-4">
+      <div class="bg-gradient-to-r from-violet-100 via-fuchsia-50 to-amber-100 rounded-3xl border-4 border-violet-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-slate-800">📖 Ensiklopedia 118 Unsur Kartun</h2>
+          <p class="text-sm font-bold text-slate-600">Ketuk karakter unsur untuk melihat bentuk aslinya dan mendengar cerita serunya!</p>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2">🔍</span>
+          <input id="ency-search" type="text" placeholder="Cari nama atau simbol unsur..." class="w-full pl-9 pr-4 py-2.5 rounded-2xl border-2 border-violet-300 focus:border-violet-500 focus:outline-none font-bold text-sm bg-white" />
+        </div>
+      </div>
+
+      <div id="ency-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <div id="ency-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: DISCOVERY BOOK ==================== -->
+    <section id="view-book" class="hidden space-y-4">
+      <div class="bg-gradient-to-r from-amber-100 via-yellow-50 to-emerald-100 rounded-3xl border-4 border-amber-300 p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-slate-800">🏆 Buku Stiker Penemuan</h2>
+          <p class="text-sm font-bold text-slate-600">Setiap kali kamu menemukan reaksi seru, stikernya akan terkumpul di sini!</p>
+        </div>
+        <div class="bg-white px-5 py-3 rounded-2xl border-2 border-amber-300 shadow-sm text-center">
+          <div id="book-stats" class="font-display text-2xl font-bold text-amber-600">0 Penemuan</div>
+          <div class="text-xs font-extrabold text-slate-500">Ayo terus bereksperimen!</div>
+        </div>
+      </div>
+
+      <div id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: REACTION RESULT ==================== -->
+  <div id="modal-reaction" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div id="reaction-card" class="animate-pop bg-white rounded-[32px] border-4 border-amber-300 max-w-md w-full p-5 sm:p-6 shadow-2xl relative overflow-hidden">
+      <button id="close-reaction" class="btn-toy absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-slate-100 text-slate-600 font-bold text-lg flex items-center justify-center border-2 border-slate-200" aria-label="Tutup">✕</button>
+
+      <div id="reaction-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-700 mb-3">
+        ✨ Penemuan Baru!
+      </div>
+
+      <!-- Visual Result Stage -->
+      <div id="reaction-visual" class="rounded-3xl p-4 mb-4 flex flex-col items-center justify-center relative min-h-[155px] border-2 border-slate-100">
+        <!-- Populated by JS -->
+      </div>
+
+      <h3 id="reaction-title" class="font-display text-2xl sm:text-3xl font-bold text-slate-800 text-center leading-tight"></h3>
+      <p id="reaction-formula" class="text-center text-sm font-extrabold text-sky-600 mt-1"></p>
+
+      <div class="mt-3 bg-amber-50 rounded-2xl p-3.5 border-2 border-amber-200">
+        <p id="reaction-desc" class="text-sm sm:text-base font-bold text-slate-700 text-center leading-relaxed"></p>
+      </div>
+
+      <div class="mt-4 flex gap-2.5">
+        <button id="btn-speak-reaction" class="btn-toy flex-1 py-3 rounded-2xl bg-violet-500 text-white font-display font-bold text-base border-2 border-violet-600 flex items-center justify-center gap-2">
+          <span>🔊</span><span>Bacakan!</span>
+        </button>
+        <button id="btn-mix-again" class="btn-toy flex-1 py-3 rounded-2xl bg-sky-500 text-white font-display font-bold text-base border-2 border-sky-600 flex items-center justify-center gap-2">
+          <span>🧪</span><span>Main Lagi!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ENCYCLOPEDIA CARD ==================== -->
+  <div id="modal-ency" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="animate-pop bg-white rounded-[32px] border-4 border-sky-300 max-w-md w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button id="close-ency" class="btn-toy absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-slate-100 text-slate-600 font-bold text-lg flex items-center justify-center border-2 border-slate-200" aria-label="Tutup">✕</button>
+
+      <div class="flex items-center gap-2 mb-3">
+        <span id="ency-num" class="px-3 py-1 rounded-full bg-slate-800 text-white font-display font-bold text-sm"></span>
+        <span id="ency-state" class="px-3 py-1 rounded-full font-bold text-xs"></span>
+        <span id="ency-cat" class="px-3 py-1 rounded-full font-bold text-xs bg-slate-100 text-slate-700"></span>
+      </div>
+
+      <!-- Interactive Character Showcase -->
+      <div id="ency-char-stage" class="rounded-3xl p-5 mb-4 flex flex-col items-center justify-center cursor-pointer select-none transition active:scale-95 border-2 border-slate-100">
+        <div id="ency-char-svg" class="w-36 h-36"></div>
+        <span class="text-xs font-extrabold text-slate-500 mt-1">Ketuk aku untuk menyapa! 👋</span>
+      </div>
+
+      <h3 id="ency-name" class="font-display text-3xl font-bold text-slate-800 text-center"></h3>
+      <p id="ency-symbol-line" class="text-center font-bold text-sm text-slate-500 mb-3"></p>
+
+      <!-- Real World Shape Role -->
+      <div class="bg-sky-50 rounded-2xl p-3.5 border-2 border-sky-200 mb-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-sky-600 mb-1">🌍 Bentukku di Dunia Nyata</div>
+        <p id="ency-role" class="text-sm sm:text-base font-bold text-slate-700"></p>
+      </div>
+
+      <!-- Fun Fact -->
+      <div class="bg-amber-50 rounded-2xl p-3.5 border-2 border-amber-200 mb-4">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600 mb-1">💡 Tahukah Kamu?</div>
+        <p id="ency-fact" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed"></p>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button id="btn-speak-ency" class="btn-toy flex-1 py-3 rounded-2xl bg-violet-500 text-white font-display font-bold text-base border-2 border-violet-600 flex items-center justify-center gap-1.5">
+          <span>🔊</span><span>Bacakan!</span>
+        </button>
+        <button id="btn-use-element" class="btn-toy flex-1 py-3 rounded-2xl bg-emerald-500 text-white font-display font-bold text-base border-2 border-emerald-600 flex items-center justify-center gap-1.5">
+          <span>🧪</span><span>Ayo Campur!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CUTE VOICE PICKER ==================== -->
+  <div id="modal-voice" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="animate-pop bg-white rounded-[32px] border-4 border-pink-300 max-w-md w-full p-5 sm:p-6 shadow-2xl relative">
+      <button id="close-voice" class="btn-toy absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-slate-100 text-slate-600 font-bold text-lg flex items-center justify-center border-2 border-slate-200" aria-label="Tutup">✕</button>
+      <h3 class="font-display text-2xl font-bold text-slate-800 mb-1">🐥 Pilih Suara Narator Imut</h3>
+      <p class="text-xs font-bold text-slate-500 mb-4">Pilih nada suara yang paling lucu untuk menemani si kecil!</p>
+
+      <div class="grid grid-cols-3 gap-2 mb-4" id="voice-preset-grid">
+        <button type="button" data-vpreset="cimit" class="btn-toy p-2.5 rounded-2xl border-2 border-pink-400 bg-pink-50 text-center">
+          <div class="text-2xl">🐥</div>
+          <div class="font-display font-bold text-sm text-slate-800">Cimit</div>
+          <div class="text-[10px] font-bold text-pink-600">Super Imut</div>
+        </button>
+        <button type="button" data-vpreset="peri" class="btn-toy p-2.5 rounded-2xl border-2 border-slate-200 bg-white text-center">
+          <div class="text-2xl">🧚‍♀️</div>
+          <div class="font-display font-bold text-sm text-slate-800">Kakak Peri</div>
+          <div class="text-[10px] font-bold text-slate-500">Lembut</div>
+        </button>
+        <button type="button" data-vpreset="boneka" class="btn-toy p-2.5 rounded-2xl border-2 border-slate-200 bg-white text-center">
+          <div class="text-2xl">🧸</div>
+          <div class="font-display font-bold text-sm text-slate-800">Boneka</div>
+          <div class="text-[10px] font-bold text-slate-500">Ceria</div>
+        </button>
+      </div>
+
+      <div class="bg-violet-50 rounded-2xl p-3 border-2 border-violet-200 mb-4">
+        <label for="voice-device-select" class="block text-xs font-extrabold text-violet-700 mb-1">🎤 Suara Perangkat (jika tersedia suara perempuan):</label>
+        <select id="voice-device-select" class="w-full rounded-xl border-2 border-violet-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-violet-400"></select>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button id="btn-test-voice" type="button" class="btn-toy flex-1 py-3 rounded-2xl bg-violet-500 text-white font-display font-bold text-base border-2 border-violet-600">
+          🔊 Tes Suara!
+        </button>
+        <button id="btn-save-voice" type="button" class="btn-toy flex-1 py-3 rounded-2xl bg-emerald-500 text-white font-display font-bold text-base border-2 border-emerald-600">
+          ✅ Pakai Ini
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-800 text-white font-display font-bold text-sm sm:text-base px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+  </div>
+
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

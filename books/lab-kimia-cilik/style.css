@@ -1,0 +1,172 @@
+:root {
+      --bg-cream: #FFFBF2;
+      --dot-color: #F3E5CA;
+      --ink: #2B2D42;
+      --card-shadow: 0 6px 0 rgba(43, 45, 66, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    /* Tactile 3D Kid Buttons */
+    .btn-toy {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+      user-select: none;
+    }
+    .btn-toy:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(0, 0, 0, 0.18);
+    }
+    .btn-toy:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+    }
+    .btn-toy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .card-toy {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: 0 5px 0 rgba(43, 45, 66, 0.1);
+    }
+    .card-toy:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 9px 0 rgba(43, 45, 66, 0.13);
+    }
+    .card-toy:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 2px 0 rgba(43, 45, 66, 0.1);
+    }
+
+    /* Living Character Animations */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes eyeBlink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.08); }
+    }
+    @keyframes waveLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg); }
+    }
+    @keyframes waveRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(16deg); }
+    }
+    @keyframes pulseReady {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes shakeLab {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-7px, -4px) rotate(-2deg); }
+      30% { transform: translate(7px, 4px) rotate(2deg); }
+      45% { transform: translate(-6px, 3px) rotate(-1.5deg); }
+      60% { transform: translate(6px, -3px) rotate(1.5deg); }
+      75% { transform: translate(-4px, 2px) rotate(-1deg); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      25% { opacity: 0.85; }
+      100% { transform: translateY(-76px) scale(1.15); opacity: 0; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.55); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .char-svg {
+      overflow: visible;
+    }
+    .char-body {
+      animation: floatBob 3s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .char-eye {
+      animation: eyeBlink 4.2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .char-hand-l {
+      animation: waveLeft 2.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: right center;
+    }
+    .char-hand-r {
+      animation: waveRight 2.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: left center;
+    }
+    .char-orbit {
+      animation: spinSlow 6s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .animate-ready {
+      animation: pulseReady 1.2s ease-in-out infinite;
+    }
+    .animate-shake {
+      animation: shakeLab 0.55s ease-in-out;
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .flask-bubble {
+      animation: bubbleRise 2.2s ease-in infinite;
+    }
+    .flask-bubble-2 {
+      animation: bubbleRise 1.7s ease-in infinite 0.5s;
+    }
+    .flask-bubble-3 {
+      animation: bubbleRise 2.5s ease-in infinite 1.1s;
+    }
+
+    /* Periodic Table Grid */
+    .ptable-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(46px, 1fr));
+      gap: 4px;
+      min-width: 880px;
+    }
+
+    /* Hide scrollbar softly for filter strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+/* HP landscape (layar pendek): header tidak menempel supaya ruang main lebih luas */
+@media (max-height: 500px) and (orientation: landscape) {
+  header.sticky { position: static; }
+}
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }

@@ -1,0 +1,15 @@
+{
+  "name": "Lab Kimia Cilik",
+  "short_name": "Lab Kimia",
+  "description": "Main & campur 118 unsur ajaib, game sains untuk anak.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffbf2",
+  "theme_color": "#38bdf8",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

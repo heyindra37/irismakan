@@ -6,6 +6,7 @@ Satu repo, banyak buku cerita interaktif. Halaman utama (`index.html`) adalah **
 index.html                 ← rak buku (daftar BOOKS)
 books/istana-mulut-level-1/ ← Istana Mulut Putri Iris, Level 1 (7 bab, dasar)
 books/istana-mulut/        ← Istana Mulut Putri Iris, Level 2 (10 bab)
+books/lab-kimia-cilik/     ← Lab Kimia Cilik (game campur 118 unsur; Tailwind sudah dikompilasi ke tailwind.css)
   index.html style.css app.js sw.js manifest.webmanifest assets/
 ```
 
@@ -16,6 +17,8 @@ books/istana-mulut/        ← Istana Mulut Putri Iris, Level 2 (10 bab)
 4. Di `app.js` ubah awalan progres buku (`makeStore('iris2.')`) menjadi awalan unik, mis. `'iris3.'`, supaya bintang & suapan buku baru terpisah dari buku lain. Preferensi suara memakai `shared` (`'iris.'`) dan sengaja dipakai bersama semua buku. Level 1 memakai awalan `'iris.'`, Level 2 `'iris2.'`.
 5. Daftarkan di rak: tambah satu objek di array `BOOKS` pada `index.html` root (folder, judul, deskripsi, cover).
 6. Commit dan push ke `main`; Vercel otomatis deploy.
+
+**Catatan Lab Kimia Cilik:** memakai Tailwind. Bila mengubah kelas Tailwind di `index.html`/`app.js`, bangun ulang `tailwind.css` (`npx tailwindcss@3.4.17 -c <config> -i in.css -o books/lab-kimia-cilik/tailwind.css --minify`, `content` = `index.html` dan `app.js`), lalu naikkan `VERSION` di `sw.js`. Progres koleksi tersimpan di localStorage kunci `lab_kimia_cilik_disc_v1`.
 
 ---
 
