@@ -168,5 +168,10 @@
 /* HP landscape (layar pendek): header tidak menempel supaya ruang main lebih luas */
 @media (max-height: 500px) and (orientation: landscape) {
   header.sticky { position: static; }
+  #sticky-mixer { top: 6px !important; }
 }
 body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+/* Jendela popup boleh di-scroll di layar pendek (HP landscape), supaya tombol tutup selalu terjangkau */
+#modal-reaction, #modal-ency, #modal-voice { overflow-y: auto; align-items: flex-start; overscroll-behavior: contain; }
+#modal-reaction > div, #modal-ency > div, #modal-voice > div { margin: auto; }

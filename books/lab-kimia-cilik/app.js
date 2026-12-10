@@ -712,57 +712,57 @@ function pairKey(a, b) {
 }
 
 const RECIPES = {
-  [pairKey('H','O')]:  { title:'Air Segar!', formula:'H₂O', emoji:'💧', fx:'splash', bg:'#E0F2FE', desc:'Hore! Hidrogen dan Oksigen bergabung jadi Air jernih yang segar untuk diminum dan main hujan-hujanan!' },
-  [pairKey('Na','Cl')]:{ title:'Garam Dapur!', formula:'NaCl', emoji:'🧂', fx:'sparkle', bg:'#FEF9C3', desc:'Ajaib! Natrium dan Klorin berubah jadi kristal Garam Dapur yang bikin sup dan telur dadar jadi gurih!' },
-  [pairKey('C','O')]:  { title:'Gelembung Soda!', formula:'CO₂', emoji:'🫧', fx:'bubble', bg:'#F0FDFA', desc:'Cssss! Karbon dan Oksigen membuat gelembung soda yang menggelitik lidah dan disukai tanaman!' },
-  [pairKey('H','H')]:  { title:'Balon Gas Super Ringan!', formula:'H₂', emoji:'🎈', fx:'bubble', bg:'#E0F2FE', desc:'Dua Hidrogen bergandengan jadi gas super ringan yang bisa melayang tinggi ke awan!' },
-  [pairKey('O','O')]:  { title:'Udara Segar Bernapas!', formula:'O₂', emoji:'🌬️', fx:'sparkle', bg:'#ECFEFF', desc:'Dua Oksigen bersatu menjadi udara segar yang kita hirup setiap detik supaya badan sehat!' },
-  [pairKey('C','C')]:  { title:'Berlian Berkilau!', formula:'C (Intan)', emoji:'💎', fx:'sparkle', bg:'#EEF2FF', desc:'Wow! Saat Karbon saling berpelukan erat sekali, mereka berubah jadi Berlian yang super keras dan berkilau!' },
-  [pairKey('Au','Au')]:{ title:'Harta Karun Emas!', formula:'Au', emoji:'👑', fx:'sparkle', bg:'#FEF3C7', desc:'Emas berkumpul jadi batangan harta karun berkilau yang tidak pernah berkarat!' },
-  [pairKey('Fe','Fe')]:{ title:'Magnet Super Kuat!', formula:'Fe', emoji:'🧲', fx:'sparkle', bg:'#FEE2E2', desc:'Besi-besi bersatu membentuk magnet kuat yang bisa menarik klip kertas!' },
+  [pairKey('H','O')]:  { title:'Air Segar!', chem:'Dihidrogen Monoksida (Air)', formula:'H₂O', emoji:'💧', fx:'splash', bg:'#E0F2FE', desc:'Hore! Hidrogen dan Oksigen bergabung jadi Air jernih yang segar untuk diminum dan main hujan-hujanan!' },
+  [pairKey('Na','Cl')]:{ title:'Garam Dapur!', chem:'Natrium Klorida', formula:'NaCl', emoji:'🧂', fx:'sparkle', bg:'#FEF9C3', desc:'Ajaib! Natrium dan Klorin berubah jadi kristal Garam Dapur yang bikin sup dan telur dadar jadi gurih!' },
+  [pairKey('C','O')]:  { title:'Gelembung Soda!', chem:'Karbon Dioksida', formula:'CO₂', emoji:'🫧', fx:'bubble', bg:'#F0FDFA', desc:'Cssss! Karbon dan Oksigen membuat gelembung soda yang menggelitik lidah dan disukai tanaman!' },
+  [pairKey('H','H')]:  { title:'Balon Gas Super Ringan!', chem:'Gas Dihidrogen', formula:'H₂', emoji:'🎈', fx:'bubble', bg:'#E0F2FE', desc:'Dua Hidrogen bergandengan jadi gas super ringan yang bisa melayang tinggi ke awan!' },
+  [pairKey('O','O')]:  { title:'Udara Segar Bernapas!', chem:'Gas Dioksigen', formula:'O₂', emoji:'🌬️', fx:'sparkle', bg:'#ECFEFF', desc:'Dua Oksigen bersatu menjadi udara segar yang kita hirup setiap detik supaya badan sehat!' },
+  [pairKey('C','C')]:  { title:'Berlian Berkilau!', chem:'Alotrop Karbon (Intan)', formula:'C (Intan)', emoji:'💎', fx:'sparkle', bg:'#EEF2FF', desc:'Wow! Saat Karbon saling berpelukan erat sekali, mereka berubah jadi Berlian yang super keras dan berkilau!' },
+  [pairKey('Au','Au')]:{ title:'Harta Karun Emas!', chem:'Logam Emas Murni', formula:'Au', emoji:'👑', fx:'sparkle', bg:'#FEF3C7', desc:'Emas berkumpul jadi batangan harta karun berkilau yang tidak pernah berkarat!' },
+  [pairKey('Fe','Fe')]:{ title:'Magnet Super Kuat!', chem:'Logam Besi Feromagnetik', formula:'Fe', emoji:'🧲', fx:'sparkle', bg:'#FEE2E2', desc:'Besi-besi bersatu membentuk magnet kuat yang bisa menarik klip kertas!' },
 
-  [pairKey('Cu','Sn')]:{ title:'Perunggu (Lonceng & Piala)!', formula:'Paduan Cu + Sn', emoji:'🔔', fx:'sparkle', bg:'#FFEDD5', desc:'Tembaga + Timah jadi Perunggu! Logam keren ini dipakai membuat lonceng sekolah, patung, dan medali!' },
-  [pairKey('Cu','Zn')]:{ title:'Kuningan (Terompet Emas)!', formula:'Paduan Cu + Zn', emoji:'🎺', fx:'sparkle', bg:'#FEF9C3', desc:'Tembaga + Seng menghasilkan Kuningan yang berkilau seperti emas dan dipakai membuat terompet musik!' },
-  [pairKey('Fe','C')]: { title:'Baja Super Kuat!', formula:'Paduan Fe + C', emoji:'🛡️', fx:'sparkle', bg:'#E2E8F0', desc:'Besi + Karbon menjadi Baja! Baja jauh lebih kuat dari besi biasa, dipakai membangun jembatan dan kereta!' },
-  [pairKey('Fe','Cr')]:{ title:'Sendok Anti Karat!', formula:'Stainless Steel', emoji:'🥄', fx:'sparkle', bg:'#F1F5F9', desc:'Besi + Kromium jadi Baja Tahan Karat! Sendok, garpu, dan panci di dapur tetap mengkilap karena ini!' },
-  [pairKey('Au','Cu')]:{ title:'Emas Merah Muda!', formula:'Rose Gold', emoji:'🌸', fx:'sparkle', bg:'#FFE4E6', desc:'Emas kuning dicampur Tembaga oranye berubah jadi Emas Merah Muda (Rose Gold) yang cantik sekali!' },
-  [pairKey('Au','Ag')]:{ title:'Emas Putih Berkilau!', formula:'Paduan Au + Ag', emoji:'✨', fx:'sparkle', bg:'#F8FAFC', desc:'Emas dan Perak berpadu menjadi logam perhiasan berkilau yang sangat mewah!' },
-  [pairKey('Cu','Ni')]:{ title:'Koin Uang Logam!', formula:'Kupronikel', emoji:'🪙', fx:'sparkle', bg:'#ECFDF5', desc:'Tembaga + Nikel menghasilkan logam kuat anti karat yang dipakai mencetak koin uang logam!' },
-  [pairKey('Ni','Fe')]:{ title:'Batu Meteorit Luar Angkasa!', formula:'Paduan Ni + Fe', emoji:'☄️', fx:'boom', bg:'#EDE9FE', desc:'Wuuush! Nikel dan Besi adalah bahan utama batu meteorit yang melesat dari luar angkasa!' },
-  [pairKey('Ti','Al')]:{ title:'Sayap Pesawat Terbang!', formula:'Paduan Ti + Al', emoji:'✈️', fx:'sparkle', bg:'#E0F2FE', desc:'Titanium + Aluminium jadi logam super ringan tapi sangat kuat untuk membuat pesawat terbang dan roket!' },
-  [pairKey('Al','Mg')]:{ title:'Rangka Sepeda Ringan!', formula:'Paduan Al + Mg', emoji:'🚲', fx:'sparkle', bg:'#CCFBF1', desc:'Aluminium + Magnesium membuat sepeda anak jadi enteng dikayuh tapi tetap kokoh!' },
-  [pairKey('Pb','Sn')]:{ title:'Timah Solder Elektronik!', formula:'Paduan Pb + Sn', emoji:'🔧', fx:'sparkle', bg:'#F1F5F9', desc:'Timbal + Timah mudah meleleh dan dipakai tukang servis menyambung kabel mainan elektronik!' },
-  [pairKey('Hg','Ag')]:{ title:'Logam Cair Berkilau!', formula:'Amalgam', emoji:'🪞', fx:'splash', bg:'#E2E8F0', desc:'Raksa cair memeluk Perak menjadi campuran berkilau seperti cermin cair!' },
-  [pairKey('W','C')]:  { title:'Mata Bor Super Keras!', formula:'WC', emoji:'⚙️', fx:'sparkle', bg:'#FEF3C7', desc:'Wolfram + Karbon membentuk bahan yang hampir sekeras berlian!' },
+  [pairKey('Cu','Sn')]:{ title:'Perunggu (Lonceng & Piala)!', chem:'Perunggu (Paduan Tembaga-Timah)', formula:'Cu + Sn', emoji:'🔔', fx:'sparkle', bg:'#FFEDD5', desc:'Tembaga + Timah jadi Perunggu! Logam keren ini dipakai membuat lonceng sekolah, patung, dan medali!' },
+  [pairKey('Cu','Zn')]:{ title:'Kuningan (Terompet Emas)!', chem:'Kuningan (Paduan Tembaga-Seng)', formula:'Cu + Zn', emoji:'🎺', fx:'sparkle', bg:'#FEF9C3', desc:'Tembaga + Seng menghasilkan Kuningan yang berkilau seperti emas dan dipakai membuat terompet musik!' },
+  [pairKey('Fe','C')]: { title:'Baja Super Kuat!', chem:'Baja Karbon (Paduan Besi-Karbon)', formula:'Fe + C', emoji:'🛡️', fx:'sparkle', bg:'#E2E8F0', desc:'Besi + Karbon menjadi Baja! Baja jauh lebih kuat dari besi biasa, dipakai membangun jembatan dan kereta!' },
+  [pairKey('Fe','Cr')]:{ title:'Sendok Anti Karat!', chem:'Baja Tahan Karat (Stainless Steel)', formula:'Fe + Cr', emoji:'🥄', fx:'sparkle', bg:'#F1F5F9', desc:'Besi + Kromium jadi Baja Tahan Karat! Sendok, garpu, dan panci di dapur tetap mengkilap karena ini!' },
+  [pairKey('Au','Cu')]:{ title:'Emas Merah Muda!', chem:'Emas Merah Muda (Rose Gold)', formula:'Au + Cu', emoji:'🌸', fx:'sparkle', bg:'#FFE4E6', desc:'Emas kuning dicampur Tembaga oranye berubah jadi Emas Merah Muda (Rose Gold) yang cantik sekali!' },
+  [pairKey('Au','Ag')]:{ title:'Emas Putih Berkilau!', chem:'Elektron / Emas Putih (Paduan Au-Ag)', formula:'Au + Ag', emoji:'✨', fx:'sparkle', bg:'#F8FAFC', desc:'Emas dan Perak berpadu menjadi logam perhiasan berkilau yang sangat mewah!' },
+  [pairKey('Cu','Ni')]:{ title:'Koin Uang Logam!', chem:'Kupronikel (Paduan Tembaga-Nikel)', formula:'Cu + Ni', emoji:'🪙', fx:'sparkle', bg:'#ECFDF5', desc:'Tembaga + Nikel menghasilkan logam kuat anti karat yang dipakai mencetak koin uang logam!' },
+  [pairKey('Ni','Fe')]:{ title:'Batu Meteorit Luar Angkasa!', chem:'Kamacite / Taenite (Paduan Besi-Nikel)', formula:'Fe + Ni', emoji:'☄️', fx:'boom', bg:'#EDE9FE', desc:'Wuuush! Nikel dan Besi adalah bahan utama batu meteorit yang melesat dari luar angkasa!' },
+  [pairKey('Ti','Al')]:{ title:'Sayap Pesawat Terbang!', chem:'Titanium Aluminida', formula:'TiAl', emoji:'✈️', fx:'sparkle', bg:'#E0F2FE', desc:'Titanium + Aluminium jadi logam super ringan tapi sangat kuat untuk membuat pesawat terbang dan roket!' },
+  [pairKey('Al','Mg')]:{ title:'Rangka Sepeda Ringan!', chem:'Magnalium (Paduan Aluminium-Magnesium)', formula:'Al + Mg', emoji:'🚲', fx:'sparkle', bg:'#CCFBF1', desc:'Aluminium + Magnesium membuat sepeda anak jadi enteng dikayuh tapi tetap kokoh!' },
+  [pairKey('Pb','Sn')]:{ title:'Timah Solder Elektronik!', chem:'Paduan Solder Timbal-Timah', formula:'Pb + Sn', emoji:'🔧', fx:'sparkle', bg:'#F1F5F9', desc:'Timbal + Timah mudah meleleh dan dipakai tukang servis menyambung kabel mainan elektronik!' },
+  [pairKey('Hg','Ag')]:{ title:'Logam Cair Berkilau!', chem:'Amalgam Perak-Raksa', formula:'Ag + Hg', emoji:'🪞', fx:'splash', bg:'#E2E8F0', desc:'Raksa cair memeluk Perak menjadi campuran berkilau seperti cermin cair!' },
+  [pairKey('W','C')]:  { title:'Mata Bor Super Keras!', chem:'Tungsten Karbida (Wolfram Karbida)', formula:'WC', emoji:'⚙️', fx:'sparkle', bg:'#FEF3C7', desc:'Wolfram + Karbon membentuk bahan yang hampir sekeras berlian!' },
 
-  [pairKey('Mg','O')]: { title:'Kembang Api Putih Terang!', formula:'MgO', emoji:'🎇', fx:'firework', bg:'#FEF9C3', desc:'BUM! Magnesium + Oksigen menyala putih terang sekali seperti kembang api tahun baru!' },
-  [pairKey('Sr','O')]: { title:'Kembang Api Merah Menyala!', formula:'SrO', emoji:'🎆', fx:'firework', bg:'#FFE4E6', desc:'DOR! Stronsium membuat kembang api mekar warna merah cerah di langit malam!' },
-  [pairKey('Sr','Cl')]:{ title:'Kembang Api Merah Rubi!', formula:'SrCl₂', emoji:'🎆', fx:'firework', bg:'#FFE4E6', desc:'Waaah! Langit malam dipenuhi bunga api merah menyala dari Stronsium dan Klorin!' },
-  [pairKey('Ba','Cl')]:{ title:'Kembang Api Hijau Zamrud!', formula:'BaCl₂', emoji:'🎇', fx:'firework', bg:'#DCFCE7', desc:'BUM! Barium + Klorin menciptakan kembang api hijau berkilau yang indah!' },
-  [pairKey('Ba','O')]: { title:'Cahaya Hijau Kembang Api!', formula:'BaO', emoji:'🎇', fx:'firework', bg:'#DCFCE7', desc:'Barium menyala hijau cerah seperti daun ajaib di langit malam!' },
-  [pairKey('Cu','Cl')]:{ title:'Kembang Api Biru Toska!', formula:'CuCl₂', emoji:'🎆', fx:'firework', bg:'#CFFAFE', desc:'Keren! Tembaga + Klorin membuat api berubah warna jadi biru kehijauan!' },
-  [pairKey('Na','O')]: { title:'Letupan Api Kuning Lucu!', formula:'Na₂O', emoji:'💥', fx:'boom', bg:'#FEF3C7', desc:'POP! Natrium sangat bersemangat saat bertemu Oksigen sampai mengeluarkan letupan kuning lucu!' },
-  [pairKey('K','O')]:  { title:'Percikan Api Ungu!', formula:'K₂O', emoji:'💥', fx:'boom', bg:'#F3E8FF', desc:'Wuuush! Kalium langsung melompat kegirangan dengan percikan warna ungu!' },
-  [pairKey('Na','H')]: { title:'Busa Letupan Ajaib!', formula:'NaH', emoji:'💥', fx:'boom', bg:'#FFEDD5', desc:'Blub-POP! Natrium dan Hidrogen bereaksi seru penuh busa dan letupan kecil!' },
+  [pairKey('Mg','O')]: { title:'Kembang Api Putih Terang!', chem:'Magnesium Oksida', formula:'MgO', emoji:'🎇', fx:'firework', bg:'#FEF9C3', desc:'BUM! Magnesium + Oksigen menyala putih terang sekali seperti kembang api tahun baru!' },
+  [pairKey('Sr','O')]: { title:'Kembang Api Merah Menyala!', chem:'Stronsium Oksida', formula:'SrO', emoji:'🎆', fx:'firework', bg:'#FFE4E6', desc:'DOR! Stronsium membuat kembang api mekar warna merah cerah di langit malam!' },
+  [pairKey('Sr','Cl')]:{ title:'Kembang Api Merah Rubi!', chem:'Stronsium Klorida', formula:'SrCl₂', emoji:'🎆', fx:'firework', bg:'#FFE4E6', desc:'Waaah! Langit malam dipenuhi bunga api merah menyala dari Stronsium dan Klorin!' },
+  [pairKey('Ba','Cl')]:{ title:'Kembang Api Hijau Zamrud!', chem:'Barium Klorida', formula:'BaCl₂', emoji:'🎇', fx:'firework', bg:'#DCFCE7', desc:'BUM! Barium + Klorin menciptakan kembang api hijau berkilau yang indah!' },
+  [pairKey('Ba','O')]: { title:'Cahaya Hijau Kembang Api!', chem:'Barium Oksida', formula:'BaO', emoji:'🎇', fx:'firework', bg:'#DCFCE7', desc:'Barium menyala hijau cerah seperti daun ajaib di langit malam!' },
+  [pairKey('Cu','Cl')]:{ title:'Kembang Api Biru Toska!', chem:'Tembaga(II) Klorida', formula:'CuCl₂', emoji:'🎆', fx:'firework', bg:'#CFFAFE', desc:'Keren! Tembaga + Klorin membuat api berubah warna jadi biru kehijauan!' },
+  [pairKey('Na','O')]: { title:'Letupan Api Kuning Lucu!', chem:'Natrium Oksida', formula:'Na₂O', emoji:'💥', fx:'boom', bg:'#FEF3C7', desc:'POP! Natrium sangat bersemangat saat bertemu Oksigen sampai mengeluarkan letupan kuning lucu!' },
+  [pairKey('K','O')]:  { title:'Percikan Api Ungu!', chem:'Kalium Oksida', formula:'K₂O', emoji:'💥', fx:'boom', bg:'#F3E8FF', desc:'Wuuush! Kalium langsung melompat kegirangan dengan percikan warna ungu!' },
+  [pairKey('Na','H')]: { title:'Busa Letupan Ajaib!', chem:'Natrium Hidrida', formula:'NaH', emoji:'💥', fx:'boom', bg:'#FFEDD5', desc:'Blub-POP! Natrium dan Hidrogen bereaksi seru penuh busa dan letupan kecil!' },
 
-  [pairKey('Fe','O')]: { title:'Karat Oranye!', formula:'Fe₂O₃', emoji:'🦀', fx:'bubble', bg:'#FFEDD5', desc:'Oh! Kalau Besi kena Oksigen dan air terlalu lama, warnanya berubah jadi oranye kecokelatan yang disebut Karat!' },
-  [pairKey('Cu','O')]: { title:'Patung Hijau Toska!', formula:'CuO', emoji:'🗽', fx:'sparkle', bg:'#CCFBF1', desc:'Tembaga yang lama kena udara berubah warna jadi hijau toska cantik, seperti Patung Liberty!' },
-  [pairKey('Si','O')]: { title:'Pasir Pantai & Kaca!', formula:'SiO₂', emoji:'🏖️', fx:'sparkle', bg:'#FEF3C7', desc:'Silikon + Oksigen adalah bahan pasir lembut di pantai, dan kalau dipanaskan berubah jadi Kaca jendela!' },
-  [pairKey('Al','O')]: { title:'Batu Permata Rubi & Safir!', formula:'Al₂O₃', emoji:'💎', fx:'sparkle', bg:'#FCE7F3', desc:'Luar biasa! Aluminium + Oksigen membentuk kristal super keras yang jadi batu permata Rubi dan Safir!' },
-  [pairKey('Ca','P')]: { title:'Tulang & Gigi Super Kuat!', formula:'Kalsium Fosfat', emoji:'🦴', fx:'sparkle', bg:'#F0F9FF', desc:'Kalsium + Fosfor bekerja sama membangun tulang dan gigimu agar kuat saat tumbuh besar!' },
-  [pairKey('Na','F')]: { title:'Pelindung Pasta Gigi!', formula:'NaF', emoji:'🪥', fx:'bubble', bg:'#ECFDF5', desc:'Natrium + Fluorin ada di dalam pasta gigi untuk mengusir kuman dan menjaga gigimu berkilau!' },
-  [pairKey('Ca','F')]: { title:'Kristal Pelangi Fluorit!', formula:'CaF₂', emoji:'🔮', fx:'sparkle', bg:'#F3E8FF', desc:'Kalsium + Fluorin membentuk batu kristal cantik warna-warni yang bisa berpendar!' },
-  [pairKey('Li','Co')]:{ title:'Baterai HP Super Kuat!', formula:'LiCoO₂', emoji:'🔋', fx:'sparkle', bg:'#DBEAFE', desc:'Litium + Kobalt bergabung jadi baterai isi ulang yang memberi tenaga pada HP dan mainan!' },
-  [pairKey('Zn','O')]: { title:'Krim Tabir Surya Pantai!', formula:'ZnO', emoji:'🧴', fx:'bubble', bg:'#FEF9C3', desc:'Seng + Oksigen jadi krim putih lembut yang melindungi kulitmu dari panas matahari di pantai!' },
-  [pairKey('Ti','O')]: { title:'Cat Putih Cemerlang!', formula:'TiO₂', emoji:'🎨', fx:'splash', bg:'#F8FAFC', desc:'Titanium + Oksigen membuat warna putih paling cerah untuk cat dinding, kertas gambar, dan kue!' },
-  [pairKey('Fe','S')]: { title:'Emas Palsu (Pirit)!', formula:'FeS₂', emoji:'🪨', fx:'sparkle', bg:'#FEF3C7', desc:'Hihi! Besi + Belerang membentuk batu berkilau keemasan yang sering dikira emas asli oleh penjelajah!' },
-  [pairKey('N','H')]:  { title:'Vitamin Tanaman Hijau!', formula:'NH₃', emoji:'🌱', fx:'bubble', bg:'#DCFCE7', desc:'Nitrogen + Hidrogen membantu petani membuat pupuk agar sayur dan buah tumbuh subur!' },
-  [pairKey('N','O')]:  { title:'Gas Ketawa Lucu!', formula:'N₂O', emoji:'😂', fx:'bubble', bg:'#E0F2FE', desc:'Hihihi! Nitrogen + Oksigen bisa membuat gas khusus dokter gigi yang bikin orang terasa rileks dan tersenyum!' },
-  [pairKey('C','H')]:  { title:'Api Biru Kompor Dapur!', formula:'CH₄', emoji:'🔥', fx:'boom', bg:'#FFEDD5', desc:'Karbon + Hidrogen menjadi gas dapur yang membantu Ibu memasak makanan enak di rumah!' },
-  [pairKey('He','H')]: { title:'Bintang Bersinar di Langit!', formula:'Fusi Bintang', emoji:'⭐', fx:'firework', bg:'#FEF3C7', desc:'Waaah! Di dalam matahari dan bintang-bintang di langit, Hidrogen berubah menjadi Helium dan memancarkan cahaya!' },
-  [pairKey('K','I')]:  { title:'Garam Pintar Beryodium!', formula:'KI', emoji:'🧠', fx:'sparkle', bg:'#F3E8FF', desc:'Kalium + Yodium dicampur sedikit ke garam dapur supaya anak-anak tumbuh sehat dan pintar!' },
-  [pairKey('H','Cl')]: { title:'Cairan Pencerna Makanan!', formula:'HCl', emoji:'🫧', fx:'bubble', bg:'#ECFCCB', desc:'Tahukah kamu? Di dalam perut kita ada sedikit cairan ini untuk membantu menghancurkan makanan yang kita makan!' },
-  [pairKey('Ne','Ar')]:{ title:'Lampu Neon Pelangi!', formula:'Campuran Gas Neon', emoji:'🌈', fx:'firework', bg:'#FCE7F3', desc:'Meskipun gas mulia tidak menyatu, Neon dan Argon bersama-sama menyalakan lampu warna-warni yang keren!' }
+  [pairKey('Fe','O')]: { title:'Karat Oranye!', chem:'Besi(III) Oksida (Karat Besi)', formula:'Fe₂O₃', emoji:'🦀', fx:'bubble', bg:'#FFEDD5', desc:'Oh! Kalau Besi kena Oksigen dan air terlalu lama, warnanya berubah jadi oranye kecokelatan yang disebut Karat!' },
+  [pairKey('Cu','O')]: { title:'Patung Hijau Toska!', chem:'Tembaga(II) Oksida', formula:'CuO', emoji:'🗽', fx:'sparkle', bg:'#CCFBF1', desc:'Tembaga yang lama kena udara berubah warna jadi hijau toska cantik, seperti Patung Liberty!' },
+  [pairKey('Si','O')]: { title:'Pasir Pantai & Kaca!', chem:'Silikon Dioksida (Silika)', formula:'SiO₂', emoji:'🏖️', fx:'sparkle', bg:'#FEF3C7', desc:'Silikon + Oksigen adalah bahan pasir lembut di pantai, dan kalau dipanaskan berubah jadi Kaca jendela!' },
+  [pairKey('Al','O')]: { title:'Batu Permata Rubi & Safir!', chem:'Aluminium Oksida (Korundum)', formula:'Al₂O₃', emoji:'💎', fx:'sparkle', bg:'#FCE7F3', desc:'Luar biasa! Aluminium + Oksigen membentuk kristal super keras yang jadi batu permata Rubi dan Safir!' },
+  [pairKey('Ca','P')]: { title:'Tulang & Gigi Super Kuat!', chem:'Kalsium Fosfat (Hidroksiapatit)', formula:'Ca₃(PO₄)₂', emoji:'🦴', fx:'sparkle', bg:'#F0F9FF', desc:'Kalsium + Fosfor bekerja sama membangun tulang dan gigimu agar kuat saat tumbuh besar!' },
+  [pairKey('Na','F')]: { title:'Pelindung Pasta Gigi!', chem:'Natrium Fluorida', formula:'NaF', emoji:'🪥', fx:'bubble', bg:'#ECFDF5', desc:'Natrium + Fluorin ada di dalam pasta gigi untuk mengusir kuman dan menjaga gigimu berkilau!' },
+  [pairKey('Ca','F')]: { title:'Kristal Pelangi Fluorit!', chem:'Kalsium Fluorida (Fluorit)', formula:'CaF₂', emoji:'🔮', fx:'sparkle', bg:'#F3E8FF', desc:'Kalsium + Fluorin membentuk batu kristal cantik warna-warni yang bisa berpendar!' },
+  [pairKey('Li','Co')]:{ title:'Baterai HP Super Kuat!', chem:'Litium Kobalt Oksida', formula:'LiCoO₂', emoji:'🔋', fx:'sparkle', bg:'#DBEAFE', desc:'Litium + Kobalt bergabung jadi baterai isi ulang yang memberi tenaga pada HP dan mainan!' },
+  [pairKey('Zn','O')]: { title:'Krim Tabir Surya Pantai!', chem:'Seng Oksida', formula:'ZnO', emoji:'🧴', fx:'bubble', bg:'#FEF9C3', desc:'Seng + Oksigen jadi krim putih lembut yang melindungi kulitmu dari panas matahari di pantai!' },
+  [pairKey('Ti','O')]: { title:'Cat Putih Cemerlang!', chem:'Titanium Dioksida', formula:'TiO₂', emoji:'🎨', fx:'splash', bg:'#F8FAFC', desc:'Titanium + Oksigen membuat warna putih paling cerah untuk cat dinding, kertas gambar, dan kue!' },
+  [pairKey('Fe','S')]: { title:'Emas Palsu (Pirit)!', chem:'Besi Disulfida (Mineral Pirit)', formula:'FeS₂', emoji:'🪨', fx:'sparkle', bg:'#FEF3C7', desc:'Hihi! Besi + Belerang membentuk batu berkilau keemasan yang sering dikira emas asli oleh penjelajah!' },
+  [pairKey('N','H')]:  { title:'Vitamin Tanaman Hijau!', chem:'Amonia', formula:'NH₃', emoji:'🌱', fx:'bubble', bg:'#DCFCE7', desc:'Nitrogen + Hidrogen membantu petani membuat pupuk agar sayur dan buah tumbuh subur!' },
+  [pairKey('N','O')]:  { title:'Gas Ketawa Lucu!', chem:'Dinitrogen Monoksida', formula:'N₂O', emoji:'😂', fx:'bubble', bg:'#E0F2FE', desc:'Hihihi! Nitrogen + Oksigen bisa membuat gas khusus dokter gigi yang bikin orang terasa rileks dan tersenyum!' },
+  [pairKey('C','H')]:  { title:'Api Biru Kompor Dapur!', chem:'Metana (Gas Alam)', formula:'CH₄', emoji:'🔥', fx:'boom', bg:'#FFEDD5', desc:'Karbon + Hidrogen menjadi gas dapur yang membantu Ibu memasak makanan enak di rumah!' },
+  [pairKey('He','H')]: { title:'Bintang Bersinar di Langit!', chem:'Reaksi Fusi Hidrogen → Helium', formula:'H + H → He', emoji:'⭐', fx:'firework', bg:'#FEF3C7', desc:'Waaah! Di dalam matahari dan bintang-bintang di langit, Hidrogen berubah menjadi Helium dan memancarkan cahaya!' },
+  [pairKey('K','I')]:  { title:'Garam Pintar Beryodium!', chem:'Kalium Iodida', formula:'KI', emoji:'🧠', fx:'sparkle', bg:'#F3E8FF', desc:'Kalium + Yodium dicampur sedikit ke garam dapur supaya anak-anak tumbuh sehat dan pintar!' },
+  [pairKey('H','Cl')]: { title:'Cairan Pencerna Makanan!', chem:'Asam Klorida', formula:'HCl', emoji:'🫧', fx:'bubble', bg:'#ECFCCB', desc:'Tahukah kamu? Di dalam perut kita ada sedikit cairan ini untuk membantu menghancurkan makanan yang kita makan!' },
+  [pairKey('Ne','Ar')]:{ title:'Lampu Neon Pelangi!', chem:'Campuran Gas Mulia Neon-Argon', formula:'Ne + Ar', emoji:'🌈', fx:'firework', bg:'#FCE7F3', desc:'Meskipun gas mulia tidak menyatu, Neon dan Argon bersama-sama menyalakan lampu warna-warni yang keren!' }
 };
 
 function mixElements(elA, elB) {
@@ -771,12 +771,19 @@ function mixElements(elA, elB) {
     return { id: key, layer: 1, ...RECIPES[key] };
   }
 
+  const ANION_MAP = {
+    O: 'Oksida', N: 'Nitrida', F: 'Fluorida', Cl: 'Klorida',
+    Br: 'Bromida', I: 'Iodida', S: 'Sulfida', C: 'Karbida',
+    H: 'Hidrida', P: 'Fosfida', At: 'Astatida', Ts: 'Tenesida'
+  };
+
   if (elA.s === elB.s) {
     if (elA.state === 'gas') {
       return {
         id: key, layer: 2,
         title: `Awan Besar ${elA.name}!`,
-        formula: `${elA.s} + ${elA.s}`,
+        chem: `Unsur Gas Murni ${elA.name}`,
+        formula: `${elA.s}₂ / ${elA.s}`,
         emoji: '☁️', fx: 'bubble', bg: '#E0F2FE',
         desc: `Dua karakter ${elA.name} bergabung menjadi awan gas raksasa yang melayang riang!`
       };
@@ -785,6 +792,7 @@ function mixElements(elA, elB) {
       return {
         id: key, layer: 2,
         title: `Tetesan Raksasa ${elA.name}!`,
+        chem: `Unsur Cair Murni ${elA.name}`,
         formula: `${elA.s} + ${elA.s}`,
         emoji: '💧', fx: 'splash', bg: '#CFFAFE',
         desc: `Plung! Dua tetes ${elA.name} menyatu jadi bola cairan raksasa yang memantul-mantul!`
@@ -793,6 +801,7 @@ function mixElements(elA, elB) {
     return {
       id: key, layer: 2,
       title: `Bongkahan Super ${elA.name}!`,
+      chem: `Unsur Padat Murni ${elA.name}`,
       formula: `${elA.s} × 2`,
       emoji: '🧱', fx: 'sparkle', bg: '#FEF3C7',
       desc: `Dua ${elA.name} saling menempel erat membentuk bongkahan ${elA.name} super besar yang mengkilap!`
@@ -805,6 +814,7 @@ function mixElements(elA, elB) {
     return {
       id: key, layer: 2, mood: 'sleepy',
       title: `${noble.name} Lagi Santai!`,
+      chem: `Tidak Bereaksi (Gas Mulia Stabil)`,
       formula: `${elA.s}  💤  ${elB.s}`,
       emoji: '😴', fx: 'boing', bg: '#F3E8FF',
       desc: `Zzz... ${noble.name} adalah Gas Mulia yang sudah sangat nyaman sendiri! Dia melambaikan tangan ke ${other.name} dan bilang, "Aku mau santai dulu ya!"`
@@ -815,6 +825,7 @@ function mixElements(elA, elB) {
     return {
       id: key, layer: 2, mood: 'surprised',
       title: `Energi Bercahaya ${elA.name}-${elB.name}!`,
+      chem: `Campuran Radioaktif ${elA.name}-${elB.name}`,
       formula: `☢️ ${elA.s} + ${elB.s}`,
       emoji: '⚡', fx: 'firework', bg: '#DCFCE7',
       desc: `Wuuuush! Karena ada unsur radioaktif, tabung reaksi langsung menyala hijau neon dan memancarkan energi besar!`
@@ -829,31 +840,38 @@ function mixElements(elA, elB) {
       id: key, layer: 2, isAlloy: true,
       colorA: elA.color, colorB: elB.color,
       title: `Paduan Logam ${elA.name}-${elB.name}!`,
-      formula: `Logam Campuran (${elA.s} + ${elB.s})`,
+      chem: `Aloi / Paduan Logam ${elA.name}-${elB.name}`,
+      formula: `${elA.s} + ${elB.s}`,
       emoji: '🛡️', fx: 'sparkle', bg: '#FEF3C7',
       desc: `Keren! Saat logam ${elA.name} dilelehkan bersama logam ${elB.name}, mereka bergabung jadi Paduan Logam baru yang kuat dan berkilau dengan warna campuran!`
     };
   }
 
   if ((elA.cat === 'alkali' && elB.cat === 'halogen') || (elB.cat === 'alkali' && elA.cat === 'halogen')) {
+    const metal = elA.cat === 'alkali' ? elA : elB;
+    const halo = elA.cat === 'halogen' ? elA : elB;
+    const anion = ANION_MAP[halo.s] || `${halo.name}ida`;
     return {
       id: key, layer: 2,
-      title: `Kristal Garam ${elA.name}-${elB.name}!`,
-      formula: `Garam (${elA.s}${elB.s})`,
+      title: `Kristal Garam ${metal.name} ${anion}!`,
+      chem: `Garam Halida: ${metal.name} ${anion}`,
+      formula: `${metal.s}${halo.s}`,
       emoji: '🧂', fx: 'boom', bg: '#FEF9C3',
-      desc: `POP! Logam Alkali dan Halogen suka sekali berteman! Mereka langsung membentuk kristal garam baru yang berkilau!`
+      desc: `POP! Logam Alkali dan Halogen suka sekali berteman! Mereka langsung membentuk kristal garam ${metal.name} ${anion} yang berkilau!`
     };
   }
 
   if ((aMetal && elB.state === 'gas') || (bMetal && elA.state === 'gas')) {
     const metal = aMetal ? elA : elB;
     const gas = aMetal ? elB : elA;
+    const anion = ANION_MAP[gas.s] || gas.name;
     return {
       id: key, layer: 2,
       title: `Lapisan Ajaib ${metal.name}!`,
+      chem: `Senyawa ${metal.name} ${anion}`,
       formula: `${metal.s} + ${gas.s}`,
       emoji: '✨', fx: 'bubble', bg: '#E0F2FE',
-      desc: `Angin ${gas.name} menyelimuti logam ${metal.name} dan membuat lapisan warna baru yang unik di permukaannya!`
+      desc: `Angin ${gas.name} menyelimuti logam ${metal.name} dan membentuk lapisan senyawa ${metal.name} ${anion} di permukaannya!`
     };
   }
 
@@ -861,6 +879,7 @@ function mixElements(elA, elB) {
     return {
       id: key, layer: 2,
       title: `Awan Pelangi ${elA.name} & ${elB.name}!`,
+      chem: `Campuran Gas ${elA.name}-${elB.name}`,
       formula: `${elA.s} + ${elB.s}`,
       emoji: '🌈', fx: 'bubble', bg: '#E0F2FE',
       desc: `Wuuush! Dua gas menari berputar-putar bersama membentuk awan campuran yang lembut dan ceria!`
@@ -868,21 +887,31 @@ function mixElements(elA, elB) {
   }
 
   if (elA.state === 'liquid' || elB.state === 'liquid') {
+    const liq = elA.state === 'liquid' ? elA : elB;
+    const other = elA.state === 'liquid' ? elB : elA;
+    const anion = ANION_MAP[liq.s] || ANION_MAP[other.s];
+    const chemLabel = anion ? `Senyawa ${aMetal ? elA.name : (bMetal ? elB.name : other.name)} ${anion}` : `Campuran Cair ${elA.name}-${elB.name}`;
     return {
       id: key, layer: 2,
       title: `Ramuan Gelembung ${elA.name}-${elB.name}!`,
+      chem: chemLabel,
       formula: `${elA.s} + ${elB.s}`,
       emoji: '🧪', fx: 'splash', bg: '#CFFAFE',
-      desc: `Blub-blub-blub! Cairan langsung bergelembung seru saat dicampur dengan ${elA.state === 'liquid' ? elB.name : elA.name}!`
+      desc: `Blub-blub-blub! Cairan langsung bergelembung seru saat dicampur dengan ${other.name}!`
     };
   }
 
+  const anion = ANION_MAP[elB.s] || ANION_MAP[elA.s];
+  const chemLabel = anion
+    ? `Senyawa ${ANION_MAP[elB.s] ? elA.name : elB.name} ${anion}`
+    : `Senyawa Biner ${elA.name}-${elB.name}`;
   return {
     id: key, layer: 2,
     title: `Senyawa Baru ${elA.name}-${elB.name}!`,
+    chem: chemLabel,
     formula: `${elA.s} + ${elB.s}`,
     emoji: '🌟', fx: 'sparkle', bg: '#FCE7F3',
-    desc: `Hore! ${elA.name} dan ${elB.name} saling bergandengan tangan membentuk gabungan molekul baru yang unik di labmu!`
+    desc: `Hore! ${elA.name} dan ${elB.name} saling bergandengan tangan membentuk ${chemLabel} di labmu!`
   };
 }
 
@@ -1142,6 +1171,42 @@ function renderSlots() {
     mixBtn.classList.remove('animate-ready');
     hint.textContent = `Pilih 2 unsur di bawah untuk dicampur!`;
   }
+
+  // Sync Floating Sticky Mini-Mixer Bar
+  for (let i = 0; i < 2; i++) {
+    const mBtn = document.getElementById(`mini-slot-${i}`);
+    const mContent = document.getElementById(`mini-slot-${i}-content`);
+    const item = state.slots[i];
+    if (item) {
+      mBtn.classList.remove('border-dashed');
+      mBtn.classList.add('border-solid');
+      mBtn.style.backgroundColor = `${item.color}22`;
+      mContent.innerHTML = `
+        <div class="w-8 h-8 shrink-0">${renderCartoonSVG(item, 'happy')}</div>
+        <div class="min-w-0 text-left leading-tight">
+          <div class="font-display font-bold text-xs text-slate-800 truncate">${item.s}</div>
+          <div class="text-[10px] font-bold text-slate-500 truncate">${item.name}</div>
+        </div>
+      `;
+    } else {
+      mBtn.classList.add('border-dashed');
+      mBtn.classList.remove('border-solid');
+      mBtn.style.backgroundColor = '';
+      const cls = i === 0 ? 'bg-sky-100 text-sky-500' : 'bg-pink-100 text-pink-500';
+      mContent.innerHTML = `
+        <span class="w-7 h-7 rounded-full ${cls} flex items-center justify-center text-sm font-bold shrink-0">➕</span>
+        <span class="font-display font-bold text-xs text-slate-400 truncate">${i === 0 ? 'Bahan 1' : 'Bahan 2'}</span>
+      `;
+    }
+  }
+  const miniMixBtn = document.getElementById('btn-mini-mix');
+  if (a && b) {
+    miniMixBtn.disabled = false;
+    miniMixBtn.classList.add('animate-ready');
+  } else {
+    miniMixBtn.disabled = true;
+    miniMixBtn.classList.remove('animate-ready');
+  }
 }
 
 function renderLabElements() {
@@ -1315,7 +1380,8 @@ function renderDiscoveryBook() {
             </div>
             <div>
               <h4 class="font-display font-bold text-lg text-slate-800 leading-tight">${d.title}</h4>
-              <span class="text-xs font-extrabold text-sky-600">${d.formula}</span>
+              <div class="text-xs font-extrabold text-sky-700">🔬 ${d.chem || d.formula}</div>
+              <span class="text-[11px] font-bold text-slate-400">${d.formula}</span>
             </div>
           </div>
           <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${d.layer === 1 ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-700'}">
@@ -1381,7 +1447,7 @@ function handleMix() {
     const isNew = !state.discoveries[res.id];
     if (isNew) {
       state.discoveries[res.id] = {
-        title: res.title, formula: res.formula, emoji: res.emoji,
+        title: res.title, chem: res.chem || res.formula, formula: res.formula, emoji: res.emoji,
         desc: res.desc, bg: res.bg, layer: res.layer, elA: a.s, elB: b.s
       };
       saveDiscoveries();
@@ -1427,7 +1493,8 @@ function openReactionModal(res, a, b, isNew) {
   `;
 
   document.getElementById('reaction-title').textContent = res.title;
-  document.getElementById('reaction-formula').textContent = res.formula;
+  document.getElementById('reaction-chemname').textContent = `🔬 Nama Kimia: ${res.chem || res.formula}`;
+  document.getElementById('reaction-formula').textContent = `Rumus / Komposisi: ${res.formula}`;
   document.getElementById('reaction-desc').textContent = res.desc;
 
   modal.classList.remove('hidden');
@@ -1487,8 +1554,25 @@ function switchTab(tab) {
     }
   });
 
+  updateStickyMixerVisibility();
   if (tab === 'ency') renderEncyclopedia();
   if (tab === 'book') renderDiscoveryBook();
+}
+
+function updateStickyMixerVisibility() {
+  const bar = document.getElementById('sticky-mixer');
+  const bench = document.getElementById('lab-bench');
+  const header = document.getElementById('app-header');
+  if (!bar || !bench) return;
+  if (state.tab !== 'lab') {
+    bar.classList.add('hidden');
+    return;
+  }
+  const headerH = header ? Math.ceil(header.getBoundingClientRect().height) : 72;
+  bar.style.top = `${headerH + 6}px`;
+  const rect = bench.getBoundingClientRect();
+  const benchScrolledOut = rect.bottom < headerH + 20;
+  bar.classList.toggle('hidden', !benchScrolledOut);
 }
 
 /* ============================================================================
@@ -1607,6 +1691,21 @@ function init() {
   document.getElementById('slot-1').addEventListener('click', () => {
     if (state.slots[1]) { SoundFX.unpop(); state.slots[1] = null; renderSlots(); renderLabElements(); }
   });
+
+  // Floating Mini-Mixer Bar interactions
+  document.getElementById('mini-slot-0').addEventListener('click', () => {
+    if (state.slots[0]) { SoundFX.unpop(); state.slots[0] = null; renderSlots(); renderLabElements(); }
+  });
+  document.getElementById('mini-slot-1').addEventListener('click', () => {
+    if (state.slots[1]) { SoundFX.unpop(); state.slots[1] = null; renderSlots(); renderLabElements(); }
+  });
+  document.getElementById('btn-mini-mix').addEventListener('click', () => {
+    if (!state.slots[0] || !state.slots[1]) return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => handleMix(), 340);
+  });
+  window.addEventListener('scroll', updateStickyMixerVisibility, { passive: true });
+  window.addEventListener('resize', updateStickyMixerVisibility, { passive: true });
 
   document.getElementById('btn-mix').addEventListener('click', handleMix);
   document.getElementById('btn-clear').addEventListener('click', () => {
