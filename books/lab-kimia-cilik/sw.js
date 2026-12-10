@@ -1,8 +1,8 @@
 /* Service worker: aplikasi tetap bisa dibuka tanpa internet.
    Naikkan VERSION setiap kali ada perubahan file agar cache diperbarui. */
-const VERSION = 'lab-kimia-cilik-v3';
+const VERSION = 'lab-kimia-cilik-v4';
 const PREFIX = 'lab-kimia-cilik-';
-const SHELL = ['./', 'index.html', 'tailwind.css', 'style.css', 'app.js', 'manifest.webmanifest',
+const SHELL = ['./', 'index.html', 'tailwind.css', 'style.css', 'app.js', 'fullscreen.js', 'manifest.webmanifest',
   'assets/cover.webp', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

@@ -18,7 +18,7 @@ books/lab-kimia-cilik/     ← Lab Kimia Cilik (game campur 118 unsur; Tailwind 
 5. Daftarkan di rak: tambah satu objek di array `BOOKS` pada `index.html` root (folder, judul, deskripsi, cover).
 6. Commit dan push ke `main`; Vercel otomatis deploy.
 
-**Catatan Lab Kimia Cilik:** memakai Tailwind. Bila mengubah kelas Tailwind di `index.html`/`app.js`, bangun ulang `tailwind.css` (`npx tailwindcss@3.4.17 -c <config> -i in.css -o books/lab-kimia-cilik/tailwind.css --minify`, `content` = `index.html` dan `app.js`), lalu naikkan `VERSION` di `sw.js`. Progres koleksi tersimpan di localStorage kunci `lab_kimia_cilik_disc_v1`.
+**Catatan Lab Kimia Cilik:** memakai Tailwind. Bila mengubah kelas Tailwind di `index.html`/`app.js`, bangun ulang `tailwind.css` (`npx tailwindcss@3.4.17 -c <config> -i in.css -o books/lab-kimia-cilik/tailwind.css --minify`, `content` = `index.html` dan `app.js`), lalu naikkan `VERSION` di `sw.js`. **Setiap update Lab Kimia Cilik wajib mempertahankan mode layar penuh** (`fullscreen.js`); ikuti `books/lab-kimia-cilik/UPDATE-CHECKLIST.md`. Progres koleksi tersimpan di localStorage kunci `lab_kimia_cilik_disc_v1`.
 
 ---
 
